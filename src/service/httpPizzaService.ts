@@ -93,7 +93,14 @@ class HttpPizzaService implements PizzaService {
   }
 
   async order(order: Order): Promise<OrderResponse> {
-    return this.callEndpoint('/api/order', 'POST', order);
+  const payload = {
+    franchiseId: Number(order.franchiseId),
+    storeId: Number(order.storeId),
+    items: order.items.map(({ menuId }) => ({
+      menuId: Number(menuId),
+    })),
+  };
+    return this.callEndpoint('/api/order', 'POST', payload);
   }
 
   async verifyOrder(jwt: string): Promise<JWTPayload> {
